@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+        }
+        .navigation ul {
+            display: flex;
+            list-style: none;
+        }
+        .navigation ul li {
+            margin-right: 15px;
+        }
+        .navigation ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .search-bar {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .left-section, .right-section {
+            width: 50%;
+            padding: 20px;
+            background-color: white;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .book-covers-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px;
+        }
+        .book-cover {
+            min-width: 150px;
+            height: 200px;
+            background-color: #ddd;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .book-cover:hover {
+            transform: scale(1.05);
+        }
+        .book-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+        }
+        .book-cover:hover .book-info {
+            opacity: 1;
+        }
+        .book-cover.active {
+            border: 3px solid #007bff;
+        }
+        .subject-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .subject-categories a {
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .subject-categories a:hover {
+            background-color: #ddd;
+        }
+        .logo {
+            max-width: 200px;
+            margin: 20px auto;
+            display: block;
+        }
+        .card-liner {
+            position: absolute;
+            background-color: #007bff;
+            height: 3px;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <ul>
+            <li><a href="#" data-section="library">Library</a></li>
+            <li><a href="#" data-section="reservation">Reservation</a></li>
+            <li><a href="#" data-section="read">Read</a></li>
+        </ul>
+        <div class="card-liner"></div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search books...">
+    </div>
+
+    <div class="container">
+        <div class="left-section">
+            <div class="section previous-reading">
+                <h2 class="section-header">Previous Reading</h2>
+                <div class="book-covers-container previous-reading-covers">
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Book Title 1</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Book Title 2</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Book Title 3</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Book Title 4</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section subject-section">
+                <h2 class="section-header">Subject Section</h2>
+                <div class="subject-categories">
+                    <a href="#" data-category="science">Science</a>
+                    <a href="#" data-category="arts">Arts</a>
+                    <a href="#" data-category="commerce">Commerce</a>
+                    <a href="#" data-category="cooking">Cooking</a>
+                    <a href="#" data-category="design">Design</a>
+                    <a href="#" data-category="others">Others</a>
+                </div>
+            </div>
+
+            <div class="section new-books">
+                <h2 class="section-header">New Books</h2>
+                <div class="book-covers-container new-books-covers">
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>New Book 1</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>New Book 2</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>New Book 3</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>New Book 4</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <img src="/api/placeholder/200/100" alt="Logo" class="logo">
+        </div>
+
+        <div class="right-section">
+            <div class="section popular-books">
+                <h2 class="section-header">Popular Books</h2>
+                <div class="book-covers-container popular-books-covers">
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Popular Book 1</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Popular Book 2</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Popular Book 3</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Popular Book 4</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section available-for-reservation">
+                <h2 class="section-header">Available for Reservation</h2>
+                <div class="book-covers-container reservation-covers">
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Reservation Book 1</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Reservation Book 2</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Reservation Book 3</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                    <div class="book-cover">
+                        <div class="book-info">
+                            <h3>Reservation Book 4</h3>
+                            <p>Author Name</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookCovers = document.querySelectorAll('.book-cover');
+            const subjectCategories = document.querySelectorAll('.subject-categories a');
+            const searchInput = document.querySelector('.search-bar input');
+
+            // Book cover interaction
+            bookCovers.forEach(cover => {
+                cover.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+
+            // Subject category filtering
+            subjectCategories.forEach(category => {
+                category.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const selectedCategory = this.dataset.category;
+                    
+                    // Remove active state from all categories
+                    subjectCategories.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Placeholder for future filtering logic
+                    bookCovers.forEach(cover => {
+                        cover.style.display = 'block'; // In a real app, this would filter based on book categories
+                    });
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                bookCovers.forEach(cover => {
+                    const bookTitle = cover.querySelector('.book-info h3').textContent.toLowerCase();
+                    const bookAuthor = cover.querySelector('.book-info p').textContent.toLowerCase();
+                    
+                    if (bookTitle.includes(searchTerm) || bookAuthor.includes(searchTerm)) {
+                        cover.style.display = 'block';
+                    } else {
+                        cover.style.display = 'none';
+                    }
+                });
+            });
+
+            // Random book cover colors (for visual interest)
+            bookCovers.forEach(cover => {
+                const randomColor = `hsl(${Math.random() * 360}, 70%, 80%)`;
+                cover.style.backgroundColor = randomColor;
+            });
+        });
+    </script>
+</body>
+</html>
